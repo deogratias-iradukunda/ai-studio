@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account and gamification data",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatar": { "type": "string" },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "lastLogin": { "type": "string", "format": "date-time" },
+        "isPremium": { "type": "boolean" },
+        "languages": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["email", "displayName", "xp", "level", "streak", "isPremium"]
+    },
+    "Chat": {
+      "title": "AI Chat Session",
+      "description": "Main AI teacher conversation metadata",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "language": { "type": "string" },
+        "teacherType": { "type": "string", "enum": ["friendly", "strict", "business", "kids", "travel"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "language", "teacherType"]
+    },
+    "Message": {
+      "title": "Chat Message",
+      "description": "Message in a chat session",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "translation": { "type": "string" },
+        "correction": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderId", "text", "createdAt"]
+    },
+    "Room": {
+      "title": "Public Room",
+      "description": "Community language exchange room",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "language": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "language"]
+    },
+    "Achievement": {
+      "title": "User Achievement",
+      "description": "Badges and rewards",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "badgeId": { "type": "string" },
+        "earnedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "badgeId", "earnedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Metadata for AI chat sessions"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Individual messages in a chat"
+    },
+    "/rooms/{roomId}": {
+      "schema": "Room",
+      "description": "Public chat rooms"
+    },
+    "/rooms/{roomId}/messages/{msgId}": {
+      "schema": "Message",
+      "description": "Messages in public rooms"
+    },
+    "/users/{userId}/achievements/{achId}": {
+      "schema": "Achievement",
+      "description": "Achievements earned by a user"
+    }
+  }
+}

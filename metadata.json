@@ -1,0 +1,6 @@
+{
+  "name": "LinguaAI",
+  "description": "Professional AI language learning platform with immersion and gamification.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
